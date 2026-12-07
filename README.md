@@ -20,6 +20,7 @@ Players take a Python quiz by difficulty/category. Results can be recorded two w
 - SQLAlchemy + PostgreSQL (psycopg2)
 - pytest (quiz logic + API tests)
 - CLI modules: `main.py`, `menu.py`, `quiz.py`, `review.py`
+- Docker Compose for containerization (API + Postgres)
 
 ## API endpoints (v0)
 
@@ -40,6 +41,7 @@ Docs when the server is running: http://127.0.0.1:8000/docs
 - FastAPI layer with the endpoints above
 - SQLAlchemy + PostgreSQL for API result storage
 - pytest coverage for core quiz logic and API behavior (health, answer hiding, create, validation, get-by-name)
+- Docker compose for one-command API + Postgres
 
 ## Setup
 
@@ -48,13 +50,25 @@ Docs when the server is running: http://127.0.0.1:8000/docs
 3. Activate: `source .venv/bin/activate`
 4. Install deps: `pip install -r requirements.txt`
 5. Start PostgreSQL locally and create a database
-6. Refer to the .env.example file to set the DATABASE_URL environment variable
+6. Copy '.env.example' to '.env' and update the DATABASE_URL to your local Postgres connection string
 7. Start the API: `uvicorn app.main:app --reload`
 8. Open docs: http://127.0.0.1:8000/docs
 9. Optional CLI: `python main.py`
 10. Run tests: `pytest -v`
 
 Note: API tests use the same database URL, so pytest can insert sample rows into your local `results` table.
+
+## Run with Docker
+
+Requires Docker Desktop for running.
+
+1. From the project root: 'docker compose up --build'
+2. Open docs: http://127.0.0.1:8080/docs
+3. Stop : Ctrl+C or 'docker compose down'
+
+Compose will start our API and Postgres in containers. The Database URL inside Compose will point at host db (not localhost).
+
+On startup the API runs 'init_db()' so the results table exists which we already defined. 
 
 ## Project structure
 
@@ -64,6 +78,9 @@ Note: API tests use the same database URL, so pytest can insert sample rows into
 - `main.py`, `menu.py`, `review.py` — CLI
 - `questions.json` — question bank
 - `tests/` — pytest (`test_api.py`, `test_quiz.py`)
+- 'Dockerfile' - API image
+- 'docker-compose.yml' - containerization -> API + Postgres
+- 'docker.ignore' - keep image build clean
 
 ## v0 (done)
 
@@ -75,7 +92,7 @@ Note: API tests use the same database URL, so pytest can insert sample rows into
 ## v1 (planned)
 
 - [X] Move database URL to an environment variable
-- [ ] Docker Compose (app + Postgres)
+- [X] Docker Compose (app + Postgres)
 - [ ] Point CLI at the same DB (or call the API)
 - [ ] Isolate tests from the personal/dev database
 - [ ] Add a frontend against the API
@@ -86,4 +103,4 @@ Note: API tests use the same database URL, so pytest can insert sample rows into
 - `POST /results` rejects `total_questions == 0` with HTTP 400
 - `GET /questions` hides answers on purpose
 - API uses `quiz.build_result` so result shape stays consistent
-- Connection string is now int he environment variable; env + Docker are v1 work
+- Connection string is now in the environment variable; env + Docker are v1 work 

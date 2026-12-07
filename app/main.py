@@ -1,9 +1,13 @@
 from fastapi import FastAPI, HTTPException
 import quiz
 from pydantic import BaseModel
-from app.database import save_result_db, load_results_db
+from app.database import save_result_db, load_results_db, init_db
 
 app = FastAPI()
+
+@app.on_event("startup")
+def on_startup():
+    init_db()
 
 @app.get("/health")
 def health():
