@@ -1,8 +1,8 @@
 # Programming Quiz API (v0)
 
-Backend quiz project with a multi-file CLI, a FastAPI HTTP layer, and PostgreSQL persistence through SQLAlchemy. Built to practice professional software engineering standards and practices. 
+Backend quiz project with a multi-file CLI, a FastAPI HTTP layer, and PostgreSQL persistence through SQLAlchemy. It includes a REACT frontend that talks to the API locally (Vercel hsoting planned next).
 
-**Status:** v0 is working locally (API + Postgres + tests). v1 plans are listed below.
+**Status:** v0 is working locally API + Postgres (Docker). Next : deploy API, then frontend on Vercel + CORS update. v1 = playable quiz UX, then auth/users.
 
 ## What it does
 
@@ -21,6 +21,8 @@ Players take a Python quiz by difficulty/category. Results can be recorded two w
 - pytest (quiz logic + API tests)
 - CLI modules: `main.py`, `menu.py`, `quiz.py`, `review.py`
 - Docker Compose for containerization (API + Postgres)
+- React + Vite frontend ("frontend/")
+- Vercel for hosting the frontend (planned)
 
 ## API endpoints (v0)
 
@@ -42,6 +44,7 @@ Docs when the server is running: http://127.0.0.1:8000/docs
 - SQLAlchemy + PostgreSQL for API result storage
 - pytest coverage for core quiz logic and API behavior (health, answer hiding, create, validation, get-by-name)
 - Docker compose for one-command API + Postgres
+- React UI that fetches questions, posts results, lists results
 
 ## Setup
 
@@ -70,6 +73,17 @@ Compose will start our API and Postgres in containers. The Database URL inside C
 
 On startup the API runs 'init_db()' so the results table exists which we already defined. 
 
+## Run the frontend
+API should be up first (Docker on Port **8080** - that's what the UI calls)
+
+1. 'cd frontend'
+2.'npm install'
+3. 'npm run dev'
+4. Open the URL Vite prints
+
+The UI loads health, questions, and results, and can POST a new result.
+
+CORS in '/app/main.py' allows 'http://127.0.0.1:5173' and 'http://localhost:5173'. Update 'allow_origins' when you deploy or change ports.
 ## Project structure
 
 - `app/main.py` — FastAPI routes
@@ -79,8 +93,8 @@ On startup the API runs 'init_db()' so the results table exists which we already
 - `questions.json` — question bank
 - `tests/` — pytest (`test_api.py`, `test_quiz.py`)
 - 'Dockerfile' - API image
-- 'docker-compose.yml' - containerization -> API + Postgres
-- 'docker.ignore' - keep image build clean
+- 'docker-compose.yml' - sart the containerization for API + Postgres
+- '.dockerignore' - keep the image build clean
 
 ## v0 (done)
 
@@ -88,19 +102,23 @@ On startup the API runs 'init_db()' so the results table exists which we already
 - [x] FastAPI endpoints
 - [x] SQLAlchemy + PostgreSQL for API results
 - [x] pytest for quiz logic and API behavior
+- [x] Env-based database URL
+- [X] Move database URL to an environment variable
+- [X] Docker Compose (app + Postgres)
+- [X] React frontend against the API (local plumbing UI)
+- [ ] Deploy API + frontend (Vercel) and update CORS for production
+
 
 ## v1 (planned)
 
-- [X] Move database URL to an environment variable
-- [X] Docker Compose (app + Postgres)
-- [ ] Point CLI at the same DB (or call the API)
-- [ ] Isolate tests from the personal/dev database
-- [ ] Add a frontend against the API
-- [ ] Auth / tighter access to results
+- [ ] Playable quiz UI/UX (pick difficulty/catagory, answer questions, see score)
+- [ ] Cleaner results flow tied to a finished quiz attempt
+- [ ] Users / passwords (auth) and tighter access to results
+- [ ] (Later) Point CLI at the same DB or API; isolate tests from the personal/dev database
 
 ## Design notes
 
 - `POST /results` rejects `total_questions == 0` with HTTP 400
 - `GET /questions` hides answers on purpose
 - API uses `quiz.build_result` so result shape stays consistent
-- Connection string is now in the environment variable; env + Docker are v1 work 
+- Docker is now able to build and run the API and Postgres in containers. ('docker compose up --build')
