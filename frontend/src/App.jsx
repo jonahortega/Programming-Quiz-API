@@ -7,26 +7,27 @@ function App() {
   const [score, setScore] = useState(0)
   const [message, setMessage] = useState('')
   const [results, setResults] = useState([])
+  const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8080'
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8080/health')
+    fetch(`${API_BASE}/health`)
     .then((res) => res.json())
     .then((data) => setHealth(JSON.stringify(data)))
     .catch((err) => setHealth('Error: ' + err.message))
 
-  fetch('http://127.0.0.1:8080/questions')
+  fetch(`${API_BASE}/questions`)
   .then((res)=> res.json())
   .then((data) => setQuestions(data))
   .catch((err) => console.error(err))
 
-  fetch('http://127.0.0.1:8080/results')
+  fetch(`${API_BASE}/results`)
   .then((res) => res.json())
   .then((data) => setResults(data))
   .catch((err) => console.error(err))
   }, [])
 
   function submitResult() {
-    fetch('http://127.0.0.1:8080/results', {
+    fetch(`${API_BASE}/results`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -39,7 +40,7 @@ function App() {
     .then((res) => res.json())
     .then((data) => {
       setMessage('Saved: ' + JSON.stringify(data))
-      return fetch('http://127.0.0.1:8080/results')
+      return fetch(`${API_BASE}/results`)
     })
     .then((res) => res.json())
     .then((data) => setResults(data))
