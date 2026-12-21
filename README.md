@@ -1,8 +1,8 @@
 # Programming Quiz API (v0)
 
-Backend quiz project with a multi-file CLI, a FastAPI HTTP layer, and PostgreSQL persistence through SQLAlchemy. It includes a REACT frontend that talks to the API locally (Vercel hsoting planned next).
+Backend quiz project with a multi-file CLI, a FastAPI HTTP layer, and PostgreSQL persistence through SQLAlchemy. It includes a REACT frontend (hosted on Vercel) + API and Postgres backend (hosted on Render).
 
-**Status:** v0 is working locally API + Postgres (Docker). Next : deploy API, then frontend on Vercel + CORS update. v1 = playable quiz UX, then auth/users.
+**Status:** v0 is working live Render API + Postgres, Vercel fronted. Next : v1 = playable quiz UX, then auth/users (Cursor will be used for frontend development).
 
 ## What it does
 
@@ -22,7 +22,9 @@ Players take a Python quiz by difficulty/category. Results can be recorded two w
 - CLI modules: `main.py`, `menu.py`, `quiz.py`, `review.py`
 - Docker Compose for containerization (API + Postgres)
 - React + Vite frontend ("frontend/")
-- Vercel for hosting the frontend (planned)
+- Vercel + Render for hosting
+   - Frontend : https://programming-quiz-api.vercel.app
+   - Backend : https://programming-quiz-api-6lv5.onrender.com
 
 ## API endpoints (v0)
 
@@ -34,7 +36,9 @@ Players take a Python quiz by difficulty/category. Results can be recorded two w
 | GET | `/results` | List all results |
 | GET | `/results/{name}` | Results filtered by name |
 
-Docs when the server is running: http://127.0.0.1:8000/docs
+Docs when the server is running: 
+(local) http://127.0.0.1:8000/docs
+(remote) https://programming-quiz-api.vercel.app/docs
 
 ## Features
 
@@ -93,7 +97,7 @@ CORS in '/app/main.py' allows 'http://127.0.0.1:5173' and 'http://localhost:5173
 - `questions.json` — question bank
 - `tests/` — pytest (`test_api.py`, `test_quiz.py`)
 - 'Dockerfile' - API image
-- 'docker-compose.yml' - sart the containerization for API + Postgres
+- 'docker-compose.yml' - start the containerization for API + Postgres
 - '.dockerignore' - keep the image build clean
 
 ## v0 (done)
@@ -103,10 +107,9 @@ CORS in '/app/main.py' allows 'http://127.0.0.1:5173' and 'http://localhost:5173
 - [x] SQLAlchemy + PostgreSQL for API results
 - [x] pytest for quiz logic and API behavior
 - [x] Env-based database URL
-- [X] Move database URL to an environment variable
 - [X] Docker Compose (app + Postgres)
 - [X] React frontend against the API (local plumbing UI)
-- [ ] Deploy API + frontend (Vercel) and update CORS for production
+- [X] Deploy API + frontend (Vercel) and update CORS for production
 
 
 ## v1 (planned)
